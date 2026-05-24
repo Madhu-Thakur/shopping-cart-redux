@@ -1,18 +1,17 @@
-import { useSelector } from "react-redux";
+import Header from "./components/Layout/Header";
 
-import Header from "./components/Header";
-import Cart from "./components/Cart";
+import Products from "./components/Shop/Products";
+
+import Cart from "./components/Cart/Cart";
 
 function App() {
-  const isCartVisible = useSelector(
-    (state) => state.cart.isCartVisible
-  );
-
   return (
     <>
       <Header />
 
-      {isCartVisible && <Cart />}
+      <Products />
+
+      <Cart />
     </>
   );
 }
