@@ -7,6 +7,7 @@ import Products from "./components/Shop/Products";
 import Notification from "./components/UI/Notification";
 
 import { uiActions } from "./store/ui-slice";
+import { cartActions } from "./store/cart-slice";
 
 let isInitial = true;
 
@@ -22,6 +23,43 @@ function App() {
   const FIREBASE_URL =
     import.meta.env.VITE_FIREBASE_URL;
 
+  // GET REQUEST
+  useEffect(() => {
+    const fetchCartData = async () => {
+      const response = await fetch(
+        `${FIREBASE_URL}/cart.json`
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "Could not fetch cart data!"
+        );
+      }
+
+      const data = await response.json();
+
+      dispatch(
+        cartActions.replaceCart({
+          items: data.items || [],
+          totalQuantity:
+            data.totalQuantity,
+        })
+      );
+    };
+
+    fetchCartData().catch((error) => {
+      dispatch(
+        uiActions.showNotification({
+          status: "error",
+          title: "Error!",
+          message:
+            "Fetching cart data failed!",
+        })
+      );
+    });
+  }, [dispatch, FIREBASE_URL]);
+
+  // PUT REQUEST
   useEffect(() => {
     if (isInitial) {
       isInitial = false;
@@ -65,7 +103,8 @@ function App() {
         uiActions.showNotification({
           status: "error",
           title: "Error!",
-          message: "Sending cart data failed!",
+          message:
+            "Sending cart data failed!",
         })
       );
     });

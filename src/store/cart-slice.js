@@ -9,6 +9,14 @@ const cartSlice = createSlice({
   },
 
   reducers: {
+    replaceCart(state, action) {
+      state.totalQuantity =
+        action.payload.totalQuantity;
+
+      state.items =
+        action.payload.items || [];
+    },
+
     addToCart(state, action) {
       const newItem = action.payload;
 
@@ -28,8 +36,10 @@ const cartSlice = createSlice({
         });
       } else {
         existingItem.quantity++;
+
         existingItem.totalPrice =
-          existingItem.totalPrice + newItem.price;
+          existingItem.totalPrice +
+          newItem.price;
       }
     },
 
@@ -48,8 +58,10 @@ const cartSlice = createSlice({
         );
       } else {
         existingItem.quantity--;
+
         existingItem.totalPrice =
-          existingItem.totalPrice - existingItem.price;
+          existingItem.totalPrice -
+          existingItem.price;
       }
     },
   },
