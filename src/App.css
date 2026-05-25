@@ -136,6 +136,27 @@
     }
   }
 
+.pending {
+  background-color: blue;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+.success {
+  background-color: green;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+.error {
+  background-color: red;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
   @media (max-width: 1024px) {
     margin-top: 20px;
     flex-wrap: wrap;
